@@ -43,6 +43,7 @@ internal fun RewarpChapterContent(
             RewarpChapter.SMALL_PART -> RewarpSmallPartScene(m, seconds)
             RewarpChapter.MINUTES -> RewarpMinutesScene(bundle, m, seconds)
             RewarpChapter.ARTIST -> RewarpArtistScene(bundle, m, seconds)
+            RewarpChapter.ARTIST_CARD -> RewarpArtistCardScene(bundle, m, seconds)
             RewarpChapter.ARTIST_LIST -> RewarpArtistListScene(bundle, m, seconds, handsOffStreak = next == RewarpChapter.STREAK)
             RewarpChapter.STREAK -> RewarpStreakScene(bundle, m, seconds, fromList = previous == RewarpChapter.ARTIST_LIST)
             RewarpChapter.SONGS -> RewarpSongsScene(bundle, m, seconds)

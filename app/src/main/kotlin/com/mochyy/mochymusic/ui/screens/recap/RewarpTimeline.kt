@@ -15,6 +15,7 @@ internal enum class RewarpChapter(val durationSec: Float, val beats: FloatArray)
     SMALL_PART(4.6f, floatArrayOf(1.5f)),
     MINUTES(10.2f, floatArrayOf(1.6f, 4.4f, 7.2f)),
     ARTIST(10.0f, floatArrayOf(1.4f, 6.6f)),
+    ARTIST_CARD(7.0f, floatArrayOf(2.2f)),
     ARTIST_LIST(6.4f, floatArrayOf(2.0f)),
     STREAK(6.0f, floatArrayOf(1.8f)),
     SONGS(7.6f, floatArrayOf(1.6f, 5.0f)),

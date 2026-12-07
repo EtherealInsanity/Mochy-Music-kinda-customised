@@ -79,7 +79,7 @@ internal object RewarpTones {
     fun of(chapter: RewarpChapter): RewarpTone = when (chapter) {
         RewarpChapter.INTRO, RewarpChapter.SMALL_PART, RewarpChapter.OUTRO -> Aurora
         RewarpChapter.MINUTES -> Warm
-        RewarpChapter.ARTIST, RewarpChapter.ARTIST_LIST, RewarpChapter.STREAK -> Rose
+        RewarpChapter.ARTIST, RewarpChapter.ARTIST_CARD, RewarpChapter.ARTIST_LIST, RewarpChapter.STREAK -> Rose
         RewarpChapter.GENRE -> VioletBright
         else -> Violet
     }

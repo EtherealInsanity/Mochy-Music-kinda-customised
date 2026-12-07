@@ -231,6 +231,7 @@ internal data class RewarpBundle(
         add(RewarpChapter.MINUTES)
         if (heroArtist != null) {
             add(RewarpChapter.ARTIST)
+            add(RewarpChapter.ARTIST_CARD)
             if (stats.topArtists.size >= 2) add(RewarpChapter.ARTIST_LIST)
             if (extras.streak != null) add(RewarpChapter.STREAK)
         }
@@ -257,6 +258,7 @@ internal data class RewarpBundle(
             RewarpChapter.INTRO -> track(topSongCovers, 0f, 4.9f, 1.6f, loop = true)
             RewarpChapter.MINUTES -> track(stats.topArtists.drop(1).take(5).map { it.thumbnailUrl } + songCovers.drop(1).take(3), 0f, chapter.durationSec, 2.4f, loop = true)
             RewarpChapter.ARTIST -> track(bubbleArtists.take(3) + heroArtist?.thumbnailUrl, 0f, chapter.durationSec, 1.6f, loop = false)
+            RewarpChapter.ARTIST_CARD -> track(listOf(heroArtist?.thumbnailUrl), 0.2f, chapter.durationSec, 10f, loop = false)
             RewarpChapter.STREAK -> track(listOf(extras.streak?.thumbnailUrl ?: heroArtist?.thumbnailUrl), 0.2f, chapter.durationSec, 10f, loop = false)
             RewarpChapter.TOP_SONG -> track(listOf(heroSong?.thumbnailUrl), 0.2f, chapter.durationSec, 10f, loop = false)
             RewarpChapter.TOP_ALBUM -> track(listOf(extras.topAlbum?.coverUrl), 0.3f, chapter.durationSec, 10f, loop = false)

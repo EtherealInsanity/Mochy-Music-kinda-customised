@@ -2,14 +2,37 @@
 
 package com.mochyy.mochymusic.ui.screens.recap
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
 import com.mochyy.mochymusic.R
 import java.time.Month
 import java.time.format.TextStyle
@@ -300,5 +323,85 @@ internal fun RewarpStreakScene(bundle: RewarpBundle, m: Mock, seconds: () -> Flo
         translationX = m.x(45f - 320f * l)
         translationY = m.y(532f + (1f - e) * 30f)
         blurAlong(l * 16f, (1f - e) * 12f)
+    }
+}
+
+@Composable
+internal fun RewarpArtistCardScene(bundle: RewarpBundle, m: Mock, seconds: () -> Float) {
+    val hero = bundle.heroArtist ?: return
+    val density = LocalDensity.current
+    val d = RewarpChapter.ARTIST_CARD.durationSec
+    val minutes = remember(hero.playTimeMs) { (hero.playTimeMs / 60_000L).coerceAtLeast(1L) }
+    val cardW = m.dp(296f, density)
+    val cardH = m.dp(420f, density)
+    val cardShape = RoundedCornerShape(m.dp(24f, density))
+
+    Box(
+        modifier = Modifier
+            .size(cardW, cardH)
+            .graphicsLayer {
+                val s = seconds()
+                val e = inAt(s, 0.2f, 1.1f)
+                val l = outAt(s, d, 0.9f)
+                val alphaVal = e * (1f - l)
+                alpha = alphaVal
+                if (alphaVal <= 0.01f) return@graphicsLayer
+                val sc = lerpF(0.78f, 1f, e) * lerpF(1f, 0.9f, l)
+                scaleX = sc
+                scaleY = sc
+                rotationY = lerpF(70f, 0f, e) + sin(s * 1.4f) * 3.5f - 28f * l
+                rotationZ = sin(s * 0.9f) * 1.2f
+                cameraDistance = 14f * density.density
+                translationX = m.x(58f - 360f * l)
+                translationY = m.y(190f + (1f - e) * 140f)
+            }
+            .clip(cardShape)
+            .background(
+                Brush.linearGradient(
+                    listOf(Color(0xFF2B1735), Color(0xFF171324), Color(0xFF0E0D15)),
+                ),
+            )
+            .border(1.5.dp, Color.White.copy(alpha = 0.24f), cardShape)
+            .padding(m.dp(18f, density)),
+    ) {
+        Column(modifier = Modifier.fillMaxSize()) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    text = "#1",
+                    style = m.type(18f, density),
+                )
+                Text(
+                    text = bundle.year.toString(),
+                    style = m.type(15f, density, alpha = RwSoft),
+                )
+            }
+            Spacer(modifier = Modifier.height(m.dp(14f, density)))
+            coil3.compose.AsyncImage(
+                model = hero.thumbnailUrl,
+                contentDescription = hero.name,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f)
+                    .clip(RoundedCornerShape(m.dp(16f, density))),
+            )
+            Spacer(modifier = Modifier.height(m.dp(16f, density)))
+            Text(
+                text = hero.name,
+                style = m.type(28f, density, lineHeight = 1.05f),
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Spacer(modifier = Modifier.height(m.dp(6f, density)))
+            Text(
+                text = "${formatNumber(minutes)} min",
+                style = m.type(15f, density, alpha = RwSoft),
+                maxLines = 1,
+            )
+        }
     }
 }
